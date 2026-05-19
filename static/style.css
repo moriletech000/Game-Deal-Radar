@@ -1,0 +1,216 @@
+/* Professional Clean Theme */
+:root {
+    --bg-primary: #f8fafc;
+    --bg-gradient: linear-gradient(180deg, #ffffff 0%, #f1f3f5 100%);
+    --accent: #0066ff;
+    --accent-dark: #004c99;
+    --text-primary: #212529;
+    --text-muted: #6c757d;
+    --card-bg: #ffffff;
+    --card-border: 1px solid #dee2e6;
+    --transition: 0.2s ease;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('banner-pic.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 260px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    font-size: 400px;
+    color: rgba(255,255,255,0.12);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+.hero-content {
+    position: relative;
+    text-align: center;
+    color: #fff;
+}
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: .5rem;
+}
+.hero-content .subtitle {
+    font-size: 1.2rem;
+    color: #e0e0e0;
+}
+
+/* Filters */
+.filters {
+    padding: 1rem;
+    background: #fff;
+    border-bottom: var(--card-border);
+}
+.filter-form {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: baseline;
+}
+.filter-form label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.filter-form input,
+.filter-form select {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    min-width: 80px;
+}
+.filter-form input:focus,
+.filter-form select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 4px var(--accent);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+section {
+    padding: 1.5rem 2rem;
+}
+section h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+.card {
+    background: var(--card-bg);
+    border: var(--card-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+.best-card {
+    border-color: var(--accent);
+}
+.thumb {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-bottom: var(--card-border);
+}
+.title {
+    margin: 0.6rem 0 0.3rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+.price {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    align-items: baseline;
+}
+.price .sale {
+    color: var(--accent);
+    font-weight: 700;
+}
+.price .normal {
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+.savings {
+    font-size: 0.9rem;
+    color: var(--accent);
+}
+.badge {
+    background: var(--accent);
+    color: #fff;
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 3px;
+    margin-top: auto;
+    align-self: center;
+}
+.footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 1rem;
+    background: #fff;
+    border-top: var(--card-border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}

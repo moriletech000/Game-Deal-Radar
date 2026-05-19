@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Deal Scraper</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <!-- Hero / Header -->
+    <section class="hero">
+        <i class="fa-solid fa-xbox hero-bg"></i>
+        <div class="hero-content">
+            <h1><i class="fa-solid fa-fire"></i> Game Deal Radar</h1>
+            <p class="subtitle">Find the most scorching bargains across the web.</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+        <form method="GET" class="filter-form">
+            <label for="min_price">Min Price ($)</label>
+            <input type="number" step="0.01" name="min_price" id="min_price" value="{{ min_price }}" min="0" />
+            <label for="max_price">Max Price ($)</label>
+            <input type="number" step="0.01" name="max_price" id="max_price" value="{{ max_price }}" min="0" />
+            <label for="genre">Genre</label>
+            <select name="genre" id="genre">
+                <option value="All" {% if selected_genre == 'All' %}selected{% endif %}>All</option>
+                {% for g in genres %}
+                <option value="{{ g }}" {% if selected_genre == g %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn-primary">Apply Filters</button>
+        </form>
+    </section>
+
+    <!-- Best Deals -->
+    <section class="best-deals">
+        <h2><i class="fa-solid fa-gem"></i> Best Deals</h2>
+        <div class="card-grid">
+            {% for deal in best_deals %}
+            <article class="card best-card">
+                <img src="{{ deal.thumb }}" alt="{{ deal.title }}" class="thumb" />
+                <h3 class="title">{{ deal.title }}</h3>
+                <p class="price">
+                    <span class="sale">${{ "%.2f"|format(deal.sale_price) }}</span>
+                    <span class="normal">${{ "%.2f"|format(deal.normal_price) }}</span>
+                </p>
+                <p class="savings"><i class="fa-solid fa-coins"></i> Save {{ "%.0f"|format(deal.savings) }}%</p>
+                <p class="genre badge">{{ deal.genre }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- All Deals -->
+    <section class="all-deals">
+        <h2><i class="fa-solid fa-box-open"></i> All Deals</h2>
+        <div class="card-grid">
+            {% for deal in deals %}
+            <article class="card">
+                <img src="{{ deal.thumb }}" alt="{{ deal.title }}" class="thumb" />
+                <h3 class="title">{{ deal.title }}</h3>
+                <p class="price">
+                    <span class="sale">${{ "%.2f"|format(deal.sale_price) }}</span>
+                    <span class="normal">${{ "%.2f"|format(deal.normal_price) }}</span>
+                </p>
+                <p class="savings"><i class="fa-solid fa-coins"></i> {{ "%.0f"|format(deal.savings) }}% off</p>
+                <p class="genre badge">{{ deal.genre }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Data powered by <a href="https://www.cheapshark.com/" target="_blank" rel="noopener">CheapShark API</a>. Scraped with <i class="fa-solid fa-heart"></i> using Python + BeautifulSoup.</p>
+    </footer>
+</body>
+</html>
